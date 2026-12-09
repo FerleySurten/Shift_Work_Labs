@@ -55,7 +55,7 @@
     x.fillStyle = "rgba(10,13,32,.9)"; x.font = "28px sans-serif";
     x.fillText("12 x 500ml  •  SEALED CASE", 256, 340);
     x.fillStyle = "rgba(255,255,255,.85)"; x.font = "bold 30px sans-serif";
-    x.fillText("£15.99 PER CASE", 256, 400);
+    x.fillText("£14.00 PER CASE", 256, 400);
     return c;
   }
   function makeCan(flavourName) {
@@ -314,6 +314,107 @@
       });
     });
   }
+
+  /* ---- 3D FC logo (Fridge Cigs) ---- */
+  function fcLogoTexture() {
+    var c = document.createElement("canvas"); c.width = 1024; c.height = 1024;
+    var x = c.getContext("2d");
+    // black rounded-square face
+    x.fillStyle = "#05060f"; x.fillRect(0, 0, 1024, 1024);
+    function rr(ctx, px, py, w, h, r) { ctx.beginPath(); ctx.moveTo(px + r, py); ctx.arcTo(px + w, py, px + w, py + h, r); ctx.arcTo(px + w, py + h, px, py + h, r); ctx.arcTo(px, py + h, px, py, r); ctx.arcTo(px, py, px + w, py, r); ctx.closePath(); }
+    // gradient border ring
+    var g = x.createLinearGradient(60, 60, 964, 964);
+    g.addColorStop(0, "#f97316"); g.addColorStop(0.5, "#facc15"); g.addColorStop(1, "#22d3ee");
+    x.fillStyle = g; rr(x, 60, 60, 904, 904, 180); x.fill();
+    x.fillStyle = "#05060f"; rr(x, 92, 92, 840, 840, 150); x.fill();
+    // cyan F
+    x.strokeStyle = "#22d3ee"; x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = 62;
+    x.beginPath(); x.moveTo(330, 700); x.lineTo(330, 330); x.lineTo(620, 330); x.moveTo(330, 520); x.lineTo(570, 520); x.stroke();
+    // orange C overlapping the F
+    x.strokeStyle = "#f97316"; x.lineWidth = 62;
+    x.beginPath(); x.arc(560, 560, 150, Math.PI * 0.35, Math.PI * 1.65); x.stroke();
+    // two small orange slashes above the C
+    x.lineWidth = 34;
+    x.beginPath(); x.moveTo(640, 300); x.lineTo(690, 220); x.moveTo(720, 300); x.lineTo(770, 220); x.stroke();
+    return c;
+  }
+  function glowTexture(colour) {
+    var c = document.createElement("canvas"); c.width = 256; c.height = 256;
+    var x = c.getContext("2d");
+    var g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, colour); g.addColorStop(0.4, colour.replace(")", ",0.45)").replace("rgb", "rgba")); g.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+    return c;
+  }
+  function makeFCLogo() {
+    var group = new THREE.Group();
+    var tex = new THREE.CanvasTexture(fcLogoTexture());
+    tex.anisotropy = 4;
+    var face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.3, metalness: 0.4, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.35 });
+    var edge = new THREE.MeshStandardMaterial({ color: 0x0a0d20, roughness: 0.4, metalness: 0.6 });
+    var box = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.6, 0.35), [edge, edge, edge, edge, face, face]);
+    group.add(box);
+    var glowMat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowTexture("rgb(34,211,238)")), transparent: true, opacity: 0.55, depthWrite: false });
+    var glow = new THREE.Sprite(glowMat); glow.scale.set(6.5, 6.5, 1); glow.position.z = -0.8; group.add(glow);
+    var ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.045, 12, 80),
+      new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.85 }));
+    group.add(ring1);
+    var ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.03, 12, 80),
+      new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.7 }));
+    ring2.rotation.x = Math.PI / 2.4; group.add(ring2);
+    group.userData.box = box; group.userData.glow = glow; group.userData.glowMat = glowMat;
+    group.userData.ring1 = ring1; group.userData.ring2 = ring2;
+    group.userData.setFlavour = function (name) {
+      var f = FLAVOURS[name] || FLAVOURS["Viking Berry"];
+      var col = new THREE.Color(f.c);
+      ring1.material.color.set(f.c2); ring2.material.color.set(f.c);
+      glowMat.map = new THREE.CanvasTexture(glowTexture("rgb(" + Math.round(col.r * 255) + "," + Math.round(col.g * 255) + "," + Math.round(col.b * 255) + ")"));
+      glowMat.needsUpdate = true;
+    };
+    return group;
+  }
+  function initFCLogo() {
+    whenThree(function () {
+      var logo = makeFCLogo();
+      logo.position.set(0, 0, 0);
+      var spinBoost = { v: 0 };
+      var tilt = { x: 0, y: 0 };
+      window.addEventListener("pointermove", function (ev) {
+        tilt.x = (ev.clientY / window.innerHeight - 0.5) * 0.5;
+        tilt.y = (ev.clientX / window.innerWidth - 0.5) * 0.6;
+      }, { passive: true });
+      var fly = new FlyThrough({
+        scrollId: "fc-logo-scroll", canvasId: "fc-logo-canvas", fallbackId: "fc-logo-fallback", barId: "fc-logo-bar",
+        camPts: [[0, 0.8, 9], [0, 0.4, 5.2], [0.6, 0.2, 3.4], [0, 0, 3.0]],
+        tgtPts: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
+        build: function (scene) {
+          scene.add(logo);
+          var pt = new THREE.PointLight(CYAN, 1.2, 30); pt.position.set(3, 4, 5); scene.add(pt);
+          var pt2 = new THREE.PointLight(0xf97316, 1.0, 30); pt2.position.set(-4, -2, 4); scene.add(pt2);
+          return [function (t, p) {
+            spinBoost.v *= 0.96;
+            logo.rotation.y = t * 0.00045 + p * Math.PI * 4 + spinBoost.v + tilt.y;
+            logo.rotation.x = Math.sin(t * 0.0006) * 0.1 + tilt.x;
+            logo.position.y = Math.sin(t * 0.0008) * 0.14;
+            logo.userData.ring1.rotation.z = t * 0.0004;
+            logo.userData.ring1.rotation.x = Math.PI / 2 + Math.sin(t * 0.0005) * 0.3;
+            logo.userData.ring2.rotation.z = -t * 0.0003;
+            logo.userData.glowMat.opacity = 0.45 + Math.sin(t * 0.0012) * 0.15;
+          }];
+        }
+      });
+      fly.start();
+      window.__ferleyFC = logo;
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (ch) {
+        ch.addEventListener("click", function () {
+          var name = ch.getAttribute("data-flavour") || currentFlavour;
+          currentFlavour = name;
+          if (logo.userData.setFlavour) logo.userData.setFlavour(name);
+          spinBoost.v += Math.PI * 2;
+        });
+      });
+    });
+  }
   function initCore() {
     whenThree(function () {
       var core = makeCore();
@@ -393,7 +494,7 @@
   }
 
   window.FerleyFly = {
-    initHome: initHome, initDomains: initDomains, initCan: initCan, initCore: initCore,
+    initHome: initHome, initDomains: initDomains, initCan: initCan, initFCLogo: initFCLogo, initCore: initCore,
     initEvoThumbs: initEvoThumbs,
     setFlavour: function (name) { currentFlavour = name; if (window.__ferleyCan && window.__ferleyCan.userData.setFlavour) window.__ferleyCan.userData.setFlavour(name); }
   };

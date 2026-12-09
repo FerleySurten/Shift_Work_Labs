@@ -89,18 +89,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <h1>FRIDGE <span>CIGS</span></h1>
 <p class="lede">Rare, limited-edition and international Monster Energy cases, held in UK inventory. No single cans — sealed 12-can cases only.</p>
 <p class="price">£14.00 <span class="note">per sealed 12-can case • 12 × 500ml • £1.17 a can • was £15.99, promo ends 30 Dec</span></p></div>
-<div class="fly-scroll can-fly fly-full" id="can-fly-scroll">
+<div class="fly-scroll can-fly fly-full" id="fc-logo-scroll">
 <div class="fly-sticky">
-<canvas id="can-fly-canvas" aria-label="Scroll fly-through 3D scene"></canvas>
-<div class="fly-fallback" id="can-fly-fallback"><strong>3D fly-through unavailable</strong><p>Your browser could not start WebGL, so the 3D scene is shown as a still page instead. All the text, prices and links below still work.</p></div>
-<p class="fly-hint">Scroll to fly ↓</p>
-<div class="fly-cap" id="can-cap-0"><h3>The can — up close</h3><p>Scroll — the camera zooms right into the can as it turns.</p><a href="#flavours">Pick a flavour ↓</a></div>
-<div class="fly-cap" id="can-cap-1"><h3>Pick a flavour</h3><p>Tap a flavour below and the can re-skins in that flavour's colours, with a spin.</p><a href="#calc">See the case calculator ↓</a></div>
+<canvas id="fc-logo-canvas" aria-label="3D FC logo — spins and glows"></canvas>
+<div class="fly-fallback" id="fc-logo-fallback"><strong>3D logo unavailable</strong><p>Your browser could not start WebGL, so the 3D logo is shown as a still page instead. All the text, prices and links below still work.</p></div>
+<p class="fly-hint">Move your mouse — the logo tilts ↓</p>
+<div class="fly-cap" id="fc-cap-0"><h3>The FC — in 3D</h3><p>The Fridge Cigs logo, built in code — it spins, glows, and tilts as you move.</p><a href="#flavours">Pick a flavour ↓</a></div>
+<div class="fly-cap" id="fc-cap-1"><h3>Pick a flavour</h3><p>Tap a flavour below and the logo's glow changes to match it, with a spin.</p><a href="#calc">See the case calculator ↓</a></div>
 <div class="fly-dots"><span class="fly-dot"></span><span class="fly-dot"></span></div>
-<div class="fly-bar" id="can-fly-bar"></div>
+<div class="fly-bar" id="fc-logo-bar"></div>
 </div>
 </div>
-<section id="flavours"><h2>Flavours in rotation<span class="dot">.</span></h2><p class="sub">Five flavours in rotation. Tap one to see it on the can.</p>
+<section id="flavours"><h2>Flavours in rotation<span class="dot">.</span></h2><p class="sub">Five flavours in rotation. Tap one and the FC logo's glow changes to match it.</p>
 <div class="chips">
 <button class="chip" data-flavour="Viking Berry" aria-pressed="true">Viking Berry</button>
 <button class="chip" data-flavour="Ultra Vice Guava" aria-pressed="false">Ultra Vice Guava</button>
@@ -191,5 +191,5 @@ if($$("canvas[data-scene]").length)tick();
 
 </script><script src="../assets/three.min.js"></script>
 <script src="../assets/fly.js"></script>
-<script>window.FerleyFly&&FerleyFly.initCan();</script>
+<script>window.FerleyFly&&FerleyFly.initFCLogo();</script>
 </body></html>
