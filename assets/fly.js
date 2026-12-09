@@ -332,25 +332,25 @@
       var rings = [], emblems = [];
       var fly = new FlyThrough({
         scrollId: "portal-fly-scroll", canvasId: "portal-fly-canvas", fallbackId: "portal-fly-fallback", barId: "portal-fly-bar", smooth: 0.06,
-        camPts: [[0, 0, 9], [0.4, 0.2, 0], [0, 0, -9], [-0.4, -0.2, -18], [0, 0, -27], [0, 0, -36], [0, 0, -46], [0, 0, -55]],
-        tgtPts: [[0, 0, 0], [0, 0, -9], [0, 0, -18], [0, 0, -27], [0, 0, -36], [0, 0, -45], [0, 0, -52], [0, 0, -61]],
+        camPts: [[0, 0, 9], [0.4, 0.2, 0], [0, 0, -13], [-0.4, -0.2, -26], [0, 0, -39], [0, 0, -52], [0, 0, -65], [0, 0, -78]],
+        tgtPts: [[0, 0, 0], [0, 0, -13], [0, 0, -26], [0, 0, -39], [0, 0, -52], [0, 0, -65], [0, 0, -74], [0, 0, -84]],
         build: function (scene) {
           for (var i = 0; i < 7; i++) {
             var r = makePortalRing(2.2, colours[i], false);
-            r.position.set(0, 0, -i * 9);
+            r.position.set(0, 0, -i * 13);
             scene.add(r); rings.push(r);
             var em = PORTAL_EMBLEMS[i] || PORTAL_EMBLEMS[0];
             var tex = new THREE.CanvasTexture(emblemTexture(em.kind));
             tex.anisotropy = 4;
             var disc = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4),
               new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
-            disc.position.set(0, 0, -i * 9);
+            disc.position.set(0, 0, -i * 13);
             disc.userData.label = em.label;
             scene.add(disc); emblems.push(disc);
           }
           var glow = new THREE.Mesh(new THREE.CircleGeometry(3.2, 48),
             new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.35 }));
-          glow.position.set(0, 0, -61); scene.add(glow);
+          glow.position.set(0, 0, -84); scene.add(glow);
           makeStars(scene, 120, 26, -22);
           return [function (t) {
             rings.forEach(function (r, i) { r.rotation.z = t * 0.0002 * (i + 1); });
