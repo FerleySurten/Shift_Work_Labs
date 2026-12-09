@@ -296,10 +296,7 @@
     }
     else if (kind === "swl") {
       ring("#a3e635");
-      x.strokeStyle = "#a3e635"; x.lineWidth = 12; x.lineCap = "round";
-      x.beginPath(); x.arc(128, 128, 58, 0, Math.PI * 2); x.stroke();
-      x.beginPath(); x.moveTo(128, 84); x.lineTo(128, 172); x.moveTo(84, 128); x.lineTo(172, 128); x.stroke();
-      word("S", 44, "#04121a");
+      word("SWL", 46, "#e8ecff");
     }
     else if (kind === "fc") {
       var g = x.createLinearGradient(30, 30, 226, 226);
