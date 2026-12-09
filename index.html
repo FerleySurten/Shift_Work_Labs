@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferley Surten — Personal Hub</title>
+<meta name="description" content="Ferley Surten — Fridge Cigs UK, AI automation, and Web3 domains. Rare Monster Energy cases, learning in public, and a personal hub on ferleysurten.nft.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fly.css">
+<style>
+:root{--bg:#05060f;--bg2:#0a0d20;--card:#0d1026;--cyan:#22d3ee;--mag:#f472b6;--vio:#8b5cf6;--text:#e8ecff;--mut:#9aa3c7;--line:rgba(34,211,238,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0,black 30%,transparent 75%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.012) 3px 4px)}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,.display{font-family:Orbitron,"Segoe UI",sans-serif;letter-spacing:.04em;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--mag),var(--vio));z-index:99}
+header{position:sticky;top:0;z-index:90;background:rgba(5,6,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 20px;max-width:1080px;margin:0 auto}
+.brand{font-family:Orbitron,sans-serif;font-weight:900;color:#fff;letter-spacing:.08em}
+.brand b{color:var(--cyan)}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{color:var(--mut);padding:8px 12px;border-radius:999px;font-size:.92rem}
+.nav nav a:hover{color:#fff;text-decoration:none;background:rgba(34,211,238,.12)}
+.nav nav a[aria-current="page"]{color:#04121a;background:var(--cyan);font-weight:700}
+.hero{padding:64px 0 28px;text-align:center}
+.eyebrow{color:var(--cyan);text-transform:uppercase;letter-spacing:.28em;font-size:.75rem;font-weight:700}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);margin:14px 0}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--mag),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--mut);max-width:680px;margin:0 auto 22px;font-size:1.08rem}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--cyan);color:#04121a;background:var(--cyan);font-weight:800;margin:6px}
+.btn.ghost{background:transparent;color:var(--cyan)}
+.btn:hover{text-decoration:none;filter:brightness(1.15)}
+.stage{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#131a3d,#05060f 70%);margin:18px 0 28px}
+.stage canvas{display:block;width:100%;height:340px}
+.stage .cap{position:absolute;left:14px;bottom:12px;right:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.85rem}
+.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;color:var(--cyan);font-family:Orbitron,sans-serif;font-size:.85rem;letter-spacing:.12em}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 26s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+section{padding:34px 0}
+h2{font-size:1.7rem;margin-bottom:12px}
+h2 .dot{color:var(--mag)}
+.sub{color:var(--mut);max-width:720px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.card h3{margin-bottom:8px}
+.card p{color:var(--mut)}
+.mini{height:120px;border-radius:12px;margin-bottom:14px;overflow:hidden;border:1px solid var(--line)}
+.mini canvas{width:100%;height:120px;display:block}
+.price{font-family:Orbitron,sans-serif;font-size:2rem;color:var(--cyan)}
+.facts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.facts div{border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--mut);font-size:.9rem}
+.facts b{color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:#0a0d20;color:var(--text);border-radius:999px;padding:9px 15px;cursor:pointer;font:inherit}
+.chip[aria-pressed="true"]{background:var(--cyan);color:#04121a;border-color:var(--cyan);font-weight:800}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:520px}
+.calc .row{display:flex;align-items:center;gap:14px;margin:12px 0}
+.calc button{width:44px;height:44px;border-radius:50%;border:1px solid var(--cyan);background:transparent;color:var(--cyan);font-size:1.4rem;cursor:pointer}
+.calc .total{font-family:Orbitron,sans-serif;font-size:1.6rem;color:var(--cyan)}
+.note{color:var(--mut);font-size:.92rem}
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--vio);border-radius:12px;padding:18px}
+.step h3{margin-bottom:6px}
+.step p{color:var(--mut)}
+.domain{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.domain code{font-family:Orbitron,sans-serif;font-size:1.15rem;color:var(--cyan)}
+.copy{border:1px solid var(--cyan);background:transparent;color:var(--cyan);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit}
+.copy:hover{background:var(--cyan);color:#04121a}
+.timeline{border-left:2px solid var(--vio);margin:10px 0 10px 8px;padding-left:24px;display:grid;gap:22px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.tl h3{margin-bottom:6px}
+.tl p{color:var(--mut)}
+.tl .tag{display:inline-block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mag);margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:700px){.hero{padding:44px 0 20px}.stage canvas{height:260px}.nav nav{margin-left:0}.facts{justify-content:flex-start}}
+
+</style></head>
+<body><div id="progress"></div>
+<header><div class="nav"><a class="brand" href="./">FERLEY <b>SURTEN</b></a><nav>
+<a href="./" aria-current="page">Home</a><a href="fridge-cigs/">Fridge Cigs</a><a href="ai-automation/">AI Automation</a><a href="domains/">Domains</a><a href="evolution/">Evolution</a>
+</nav></div></header>
+<main class="wrap">
+<div class="hero"><p class="eyebrow">Personal Hub • ferleysurten.nft</p>
+<h1>FERLEY <span>SURTEN</span></h1>
+<p class="lede">Three projects, one hub. Rare Monster Energy cases from Fridge Cigs UK, AI automation learned by building, and a Web3 identity on ferleysurten.nft.</p>
+<a class="btn" href="fridge-cigs/">Shop Fridge Cigs</a> <a class="btn ghost" href="evolution/">See the evolution</a></div>
+<div class="fly-scroll " id="home-fly-scroll">
+<div class="fly-sticky">
+<canvas id="home-fly-canvas" aria-label="Scroll fly-through 3D scene"></canvas>
+<div class="fly-fallback" id="home-fly-fallback"><strong>3D fly-through unavailable</strong><p>Your browser could not start WebGL, so the 3D scene is shown as a still page instead. All the text, prices and links below still work.</p></div>
+<p class="fly-hint">Scroll to fly ↓</p>
+<div class="fly-cap" id="home-cap-0"><h3>Three projects, one hub</h3><p>Scroll — the camera flies through all three projects, one by one.</p><a href="fridge-cigs/">Start with Fridge Cigs →</a></div>
+<div class="fly-cap" id="home-cap-1"><h3>Fridge Cigs UK</h3><p>Rare Monster Energy cases — £15.99 a sealed 12-can case.</p><a href="fridge-cigs/">Open the Fridge Cigs page →</a></div>
+<div class="fly-cap" id="home-cap-2"><h3>AI Automation</h3><p>Learning a high-value skill by building — learn, service, productise, teach.</p><a href="ai-automation/">Open the AI page →</a></div>
+<div class="fly-cap" id="home-cap-3"><h3>Web3 Domains</h3><p>ferleysurten.nft and ferleysurten.dao — a personal Web3 identity.</p><a href="domains/">Open the Domains page →</a></div>
+<div class="fly-dots"><span class="fly-dot"></span><span class="fly-dot"></span><span class="fly-dot"></span><span class="fly-dot"></span></div>
+<div class="fly-bar" id="home-fly-bar"></div>
+</div>
+</div>
+<div class="ticker"><span>FRIDGE CIGS UK — £15.99 PER CASE — ROYAL MAIL TRACKED 48: 1 CASE £7.50, 2 CASES £12.00, 3 CASES £20.00, 4+ CASES £25.00 — AI AUTOMATION — LEARN → SERVICE → PRODUCTISE → TEACH — FERLEYSURTEN.NFT — FERLEYSURTEN.DAO —&nbsp;</span></div>
+<div class="facts"><div><b>3</b> projects</div><div><b>5</b> flavours in rotation</div><div><b>£15.99</b> per sealed case</div><div><b>24h</b> dispatch</div><div><b>Royal Mail</b> Tracked 48 — £7.50 / £12.00 / £20.00 / £25.00</div></div>
+<section><h2>The projects<span class="dot">.</span></h2><p class="sub">Each project has its own page — and its own 3D object in the universe above.</p>
+<div class="grid">
+<article class="card"><div class="mini"><canvas data-scene="can"></canvas></div><h3>Fridge Cigs UK</h3><p>Rare, limited-edition and international Monster Energy cases, held in UK inventory. Sealed 12-can cases only — £15.99 a case.</p><p><a href="fridge-cigs/">Open the Fridge Cigs page →</a></p></article>
+<article class="card"><div class="mini"><canvas data-scene="core"></canvas></div><h3>AI Automation</h3><p>Learning a high-value skill by building with it. Service first, then productise, then teach — using the shop as the lab.</p><p><a href="ai-automation/">Open the AI page →</a></p></article>
+<article class="card"><div class="mini"><canvas data-scene="portal"></canvas></div><h3>Web3 Domains</h3><p>ferleysurten.nft and ferleysurten.dao — a personal Web3 identity, and the address this hub lives on.</p><p><a href="domains/">Open the Domains page →</a></p></article>
+</div></section>
+<section><h2>How this hub evolved<span class="dot">.</span></h2><p class="sub">From a clean one-pager to a 3D scroll site, to this cyber universe, to separate pages. The old versions are kept live — see the timeline.</p><p><a class="btn ghost" href="evolution/">Evolution — v1 → v4</a></p></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Ferley Surten — ferleysurten.nft</span><span><a href="fridge-cigs/">Fridge Cigs</a> • <a href="ai-automation/">AI</a> • <a href="domains/">Domains</a> • <a href="evolution/">Evolution</a></span></div></footer>
+<script>
+// Ferley Surten hub — shared behaviour. No external JS dependency.
+// Canvas scenes are drawn procedurally so the site works offline / on IPFS.
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+// Scroll progress
+var prog=$("#progress");
+function onScroll(){if(!prog)return;var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;prog.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";}
+document.addEventListener("scroll",onScroll,{passive:true});onScroll();
+// Copy buttons
+$$(".copy").forEach(function(b){b.addEventListener("click",function(){var t=b.getAttribute("data-copy")||"";var done=function(){var o=b.textContent;b.textContent="Copied ✓";setTimeout(function(){b.textContent=o;},1600);};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();}});});
+// Flavours + calculator (Fridge Cigs page)
+var flavours={
+"Viking Berry":{c:"#7c3aed",c2:"#22d3ee",label:"VIKING BERRY"},
+"Ultra Vice Guava":{c:"#ec4899",c2:"#facc15",label:"ULTRA VICE GUAVA"},
+"Lando Norris Edition":{c:"#f97316",c2:"#22d3ee",label:"LANDO NORRIS"},
+"Aussie Lemonade":{c:"#facc15",c2:"#22d3ee",label:"AUSSIE LEMONADE"},
+"Mango Loco":{c:"#f59e0b",c2:"#ec4899",label:"MANGO LOCO"}};
+var currentFlavour="Viking Berry";
+$$(".chip").forEach(function(ch){ch.addEventListener("click",function(){currentFlavour=ch.getAttribute("data-flavour")||currentFlavour;
+$$(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===ch?"true":"false");});
+var el=$("#flavour-name");if(el)el.textContent=currentFlavour;});});
+var qty=3;
+function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*15.99).toFixed(2);
+var d=qty===1?7.5:qty===2?12:qty===3?20:25;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*15.99).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*15.99+d).toFixed(2)+" in total.";}
+var plus=$("#qty-plus"),minus=$("#qty-minus");
+if(plus)plus.addEventListener("click",function(){qty=Math.min(12,qty+1);renderCalc();});
+if(minus)minus.addEventListener("click",function(){qty=Math.max(1,qty-1);renderCalc();});
+renderCalc();
+// Canvas scenes
+function fit(cv){var r=cv.getBoundingClientRect();var d=Math.min(window.devicePixelRatio||1,1.5);cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);return {w:cv.width,h:cv.height,d:d};}
+function drawCan(ctx,w,h,t,flav){var f=flavours[flav]||flavours["Viking Berry"];var cx=w/2,cy=h/2,kw=Math.min(w*.34,150),kh=Math.min(h*.62,230);
+ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t*.0007)*.12);ctx.scale(1+Math.sin(t*.001)*.02,1);
+var g=ctx.createLinearGradient(-kw/2,0,kw/2,0);g.addColorStop(0,"#1a1a2e");g.addColorStop(.25,f.c);g.addColorStop(.55,"#e8ecff");g.addColorStop(.8,f.c2);g.addColorStop(1,"#1a1a2e");
+ctx.fillStyle=g;round(ctx,-kw/2,-kh/2,kw,kh,18);ctx.fill();
+ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.ellipse(0,-kh/2,kw/2,10,0,0,Math.PI*2);ctx.fill();
+ctx.fillStyle="#0a0d20";ctx.font="bold "+Math.max(13,kw*.14)+"px Orbitron, sans-serif";ctx.textAlign="center";ctx.fillText("MONSTER",0,-kh*.18);
+ctx.fillStyle=f.c;ctx.font="bold "+Math.max(11,kw*.11)+"px Orbitron, sans-serif";ctx.fillText(f.label,0,0,kw*.9);
+ctx.fillStyle="rgba(10,13,32,.85)";ctx.font=Math.max(10,kw*.08)+"px sans-serif";ctx.fillText("12 × 500ml  •  SEALED CASE",0,kh*.28);
+ctx.restore();}
+function round(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawCore(ctx,w,h,t){var cx=w/2,cy=h/2;ctx.save();ctx.translate(cx,cy);
+for(var i=0;i<9;i++){var a=t*.0004+i*(Math.PI*2/9);var r=Math.min(w,h)*.30;var x=Math.cos(a)*r,y=Math.sin(a)*r*.7;
+ctx.strokeStyle="rgba(139,92,246,.5)";ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(x,y);ctx.stroke();
+ctx.fillStyle=i%2?"#22d3ee":"#f472b6";ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();}
+ctx.strokeStyle="#22d3ee";ctx.lineWidth=2;ctx.beginPath();for(var k=0;k<=24;k++){var a2=k/24*Math.PI*2;var rr=Math.min(w,h)*.18+Math.sin(t*.001+k)*6;var px=Math.cos(a2)*rr,py=Math.sin(a2)*rr*.8;if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.closePath();ctx.stroke();
+ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fill();ctx.restore();}
+function drawPortal(ctx,w,h,t){var cx=w/2,cy=h/2;ctx.save();ctx.translate(cx,cy);
+for(var i=0;i<3;i++){var r=Math.min(w,h)*(.16+i*.11);ctx.strokeStyle=i===0?"#22d3ee":i===1?"#f472b6":"#8b5cf6";ctx.lineWidth=4;ctx.globalAlpha=.85-i*.2;
+ctx.beginPath();ctx.arc(0,0,r, t*.0006+i, t*.0006+i+Math.PI*1.4);ctx.stroke();}
+ctx.globalAlpha=1;for(var j=0;j<5;j++){var a=t*.0005+j*(Math.PI*2/5);var x=Math.cos(a)*Math.min(w,h)*.38,y=Math.sin(a)*Math.min(w,h)*.38*.6;
+ctx.fillStyle="#22d3ee";ctx.fillRect(x-5,y-5,10,10);}ctx.restore();}
+function drawUniverse(ctx,w,h,t){ctx.save();ctx.translate(w*.2,h*.52);ctx.scale(.55,.55);drawCan(ctx,220,300,t,currentFlavour);ctx.restore();
+ctx.save();ctx.translate(w*.52,h*.52);ctx.scale(.55,.55);drawCore(ctx,220,300,t);ctx.restore();
+ctx.save();ctx.translate(w*.84,h*.52);ctx.scale(.55,.55);drawPortal(ctx,220,300,t);ctx.restore();}
+function tick(){$$("canvas[data-scene]").forEach(function(cv){try{var s=fit(cv);var ctx=cv.getContext("2d");if(!ctx)return;ctx.clearRect(0,0,s.w,s.h);var now=Date.now();
+var scene=cv.getAttribute("data-scene");
+if(scene==="can")drawCan(ctx,s.w,s.h,now,currentFlavour);
+else if(scene==="core")drawCore(ctx,s.w,s.h,now);
+else if(scene==="portal")drawPortal(ctx,s.w,s.h,now);
+else if(scene==="universe")drawUniverse(ctx,s.w,s.h,now);}catch(e){}});
+requestAnimationFrame(tick);}
+if($$("canvas[data-scene]").length)tick();
+})();
+
+</script><script src="assets/three.min.js"></script>
+<script src="assets/fly.js"></script>
+<script>window.FerleyFly&&FerleyFly.initHome();</script>
+</body></html>

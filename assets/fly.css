@@ -1,0 +1,42 @@
+/* Fly-through sections — shared by the five main pages. */
+.fly-scroll{position:relative;height:440vh}
+.fly-scroll.tunnel{height:440vh}
+.fly-scroll.can-fly{height:320vh}
+.fly-scroll.core-fly{height:360vh}
+.fly-scroll.fly-full{width:100vw;margin-left:calc(50% - 50vw)}
+.fly-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#131a3d,#05060f 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fly-sticky canvas{width:100%;height:100%;display:block}
+.fly-fallback{display:none;position:absolute;inset:0;padding:80px 24px;text-align:center;color:var(--mut)}
+.fly-fallback.show{display:block}
+.fly-fallback strong{display:block;color:#fff;font-family:Orbitron,sans-serif;font-size:1.2rem;margin-bottom:10px}
+.fly-hint{position:absolute;top:16px;left:50%;transform:translateX(-50%);color:var(--cyan);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.fly-cap{position:absolute;left:50%;bottom:11vh;transform:translateX(-50%);width:min(560px,86vw);text-align:center;background:rgba(5,6,15,.78);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:none;backdrop-filter:blur(6px)}
+.fly-cap.active{display:block;animation:capIn .5s ease}
+.fly-cap h3{font-size:1.25rem;margin-bottom:6px}
+.fly-cap p{color:var(--mut);font-size:.95rem}
+.fly-cap a{display:inline-block;margin-top:10px}
+@keyframes capIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+.fly-dots{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.fly-dot{width:10px;height:10px;border-radius:50%;background:rgba(232,236,255,.3);border:1px solid var(--line)}
+.fly-dot.active{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.fly-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--mag),var(--vio))}
+.step{transition:border-color .3s,box-shadow .3s}
+.step.lit{border-left-color:var(--cyan);box-shadow:0 0 0 1px rgba(34,211,238,.25),0 0 24px rgba(34,211,238,.12)}
+.evo-strip{padding:34px 0 8px}
+.evo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.evo-thumb-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.evo-thumb{width:100%;height:180px;display:block;border-radius:12px;background:radial-gradient(ellipse at 50% 30%,#131a3d,#05060f 70%)}
+.evo-thumb-wrap h3{margin:12px 0 6px}
+.evo-thumb-wrap p{color:var(--mut);font-size:.95rem}
+@media(max-width:700px){
+  .fly-scroll.tunnel{height:380vh}
+  .fly-scroll.can-fly{height:300vh}
+  .fly-scroll.core-fly{height:320vh}
+  .fly-cap{left:16px;right:16px;width:auto;transform:none;bottom:9vh}
+  @keyframes capIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .fly-cap.active{animation-name:capIn}
+  .fly-dots{right:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fly-cap.active{animation:none}
+}
