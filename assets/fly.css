@@ -1,6 +1,6 @@
 /* Fly-through sections — shared by the five main pages. */
 .fly-scroll{position:relative;height:440vh}
-.fly-scroll.tunnel{height:440vh}
+.fly-scroll.tunnel{height:700vh}
 .fly-scroll.can-fly{height:320vh}
 .fly-scroll.core-fly{height:360vh}
 .fly-scroll.fly-full{width:100vw;margin-left:calc(50% - 50vw)}
@@ -29,7 +29,7 @@
 .evo-thumb-wrap h3{margin:12px 0 6px}
 .evo-thumb-wrap p{color:var(--mut);font-size:.95rem}
 @media(max-width:700px){
-  .fly-scroll.tunnel{height:380vh}
+  .fly-scroll.tunnel{height:560vh}
   .fly-scroll.can-fly{height:300vh}
   .fly-scroll.core-fly{height:320vh}
   .fly-cap{left:16px;right:16px;width:auto;transform:none;bottom:9vh}
