@@ -71,3 +71,4 @@ h2 .dot{color:var(--mag)}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:700px){.hero{padding:44px 0 20px}.stage canvas{height:260px}.nav nav{margin-left:0}.facts{justify-content:flex-start}}
+@media(min-width:701px){.chips{gap:14px;margin:18px 0}.chip{padding:16px 26px;font-size:1.15rem}}
