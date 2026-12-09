@@ -143,8 +143,8 @@ $$(".chip").forEach(function(ch){ch.addEventListener("click",function(){currentF
 $$(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===ch?"true":"false");});
 var el=$("#flavour-name");if(el)el.textContent=currentFlavour;});});
 var qty=3;
-function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*15.99).toFixed(2);
-var d=qty===1?7.5:qty===2?12:qty===3?20:25;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*15.99).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*15.99+d).toFixed(2)+" in total.";}
+function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*14.00).toFixed(2);
+var d=qty===1?7.5:qty===2?12:qty===3?19.5:24;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*14.00).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*14.00+d).toFixed(2)+" in total.";}
 var plus=$("#qty-plus"),minus=$("#qty-minus");
 if(plus)plus.addEventListener("click",function(){qty=Math.min(12,qty+1);renderCalc();});
 if(minus)minus.addEventListener("click",function(){qty=Math.max(1,qty-1);renderCalc();});

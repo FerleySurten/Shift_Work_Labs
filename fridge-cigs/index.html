@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fridge Cigs UK — Ferley Surten</title>
-<meta name="description" content="Fridge Cigs UK — rare, limited-edition and international Monster Energy cases. Sealed 12-can cases, £15.99 a case, 24-hour dispatch, Royal Mail Tracked 48 — £7.50 for 1 case, £12.00 for 2, £20.00 for 3, £25.00 for 4+ cases.">
+<meta name="description" content="Fridge Cigs UK — rare, limited-edition and international Monster Energy cases. Sealed 12-can cases, £14.00 a case (was £15.99, promo ends 30 Dec), 24-hour dispatch, Royal Mail Tracked 48 — £7.50 for 1 case, £12.00 for 2, £19.50 for 3, £24.00 for 4+ cases.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/fly.css">
 <style>
@@ -88,7 +88,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="hero"><p class="eyebrow">Fridge Cigs UK • Sealed cases only</p>
 <h1>FRIDGE <span>CIGS</span></h1>
 <p class="lede">Rare, limited-edition and international Monster Energy cases, held in UK inventory. No single cans — sealed 12-can cases only.</p>
-<p class="price">£15.99 <span class="note">per sealed 12-can case • 12 × 500ml</span></p></div>
+<p class="price">£14.00 <span class="note">per sealed 12-can case • 12 × 500ml • £1.17 a can • was £15.99, promo ends 30 Dec</span></p></div>
 <div class="fly-scroll can-fly fly-full" id="can-fly-scroll">
 <div class="fly-sticky">
 <canvas id="can-fly-canvas" aria-label="Scroll fly-through 3D scene"></canvas>
@@ -108,14 +108,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <button class="chip" data-flavour="Aussie Lemonade" aria-pressed="false">Aussie Lemonade</button>
 <button class="chip" data-flavour="Mango Loco" aria-pressed="false">Mango Loco</button>
 </div>
-<div class="facts"><div><b>24-hour</b> dispatch</div><div><b>Royal Mail</b> Tracked 48 — £7.50 / £12.00 / £20.00 / £25.00</div><div><b>Sealed</b> 12-can cases only</div></div>
+<div class="facts"><div><b>24-hour</b> dispatch</div><div><b>Royal Mail</b> Tracked 48 — £7.50 / £12.00 / £19.50 / £24.00</div><div><b>Sealed</b> 12-can cases only</div></div>
 </section>
 <section id="calc"><h2>Case calculator<span class="dot">.</span></h2>
 <div class="calc"><div class="row"><button id="qty-minus" aria-label="One fewer case">−</button><span style="font-size:1.3rem"><b id="qty">3</b> cases</span><button id="qty-plus" aria-label="One more case">+</button></div>
-<p>Total: <span class="total" id="calc-total">£47.97</span></p>
-<p class="note" id="calc-note">Royal Mail Tracked 48 — £20.00 delivery. Cases £47.97 + £20.00 delivery = £67.97 in total.</p>
+<p>Total: <span class="total" id="calc-total">£42.00</span></p>
+<p class="note" id="calc-note">Royal Mail Tracked 48 — £19.50 delivery. Cases £42.00 + £19.50 delivery = £61.50 in total.</p>
 <p style="margin-top:16px"><a class="btn" href="https://headless-kvyqagqwual-ferleys-1407.wix-site-host.com/#cases">Buy on the Wix shop →</a></p></div>
-<p class="note" style="margin-top:14px">Checkout is on the Wix shop — this hub links out to buy. Delivery and returns terms for the shop are confirmed on the shop itself.</p>
+<p class="note" style="margin-top:14px">Checkout is on the Wix shop — this hub links out to buy.</p>
+<p class="note" style="margin-top:10px">Free Local Drop-Off in EH44, TD3 &amp; TD15 — email <a href="mailto:contact@fridgecigs.uk">contact@fridgecigs.uk</a> to arrange. Full delivery &amp; returns: <a href="https://www.fridgecigs.uk/delivery/index.html">fridgecigs.uk/delivery</a> — returns to 14 Glebe Park, Gordon, TD3 6LP.</p>
 </section>
 </main>
 <footer><div class="wrap"><span>© 2026 Ferley Surten — ferleysurten.nft</span><span><a href="../">Home</a> • <a href="../ai-automation/">AI</a> • <a href="../domains/">Domains</a> • <a href="../evolution/">Evolution</a></span></div></footer>
@@ -146,8 +147,8 @@ $$(".chip").forEach(function(ch){ch.addEventListener("click",function(){currentF
 $$(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===ch?"true":"false");});
 var el=$("#flavour-name");if(el)el.textContent=currentFlavour;});});
 var qty=3;
-function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*15.99).toFixed(2);
-var d=qty===1?7.5:qty===2?12:qty===3?20:25;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*15.99).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*15.99+d).toFixed(2)+" in total.";}
+function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*14.00).toFixed(2);
+var d=qty===1?7.5:qty===2?12:qty===3?19.5:24;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*14.00).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*14.00+d).toFixed(2)+" in total.";}
 var plus=$("#qty-plus"),minus=$("#qty-minus");
 if(plus)plus.addEventListener("click",function(){qty=Math.min(12,qty+1);renderCalc();});
 if(minus)minus.addEventListener("click",function(){qty=Math.max(1,qty-1);renderCalc();});

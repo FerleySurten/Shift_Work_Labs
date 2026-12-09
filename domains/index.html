@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web3 Domains — Ferley Surten</title>
-<meta name="description" content="ferleysurten.nft and ferleysurten.dao — Ferley Surten's Web3 identity, and the address this hub will live on via IPFS. Shift Work Labs also lives on the Web — shiftworklabs.net will be the address for its Wix site once connected.">
+<meta name="description" content="ferleysurten.nft and ferleysurten.dao — Ferley Surten's Web3 identity, and the address this hub will live on via IPFS. Shift Work Labs also lives on the Web — this hub is live on GitHub Pages at ferleysurten.github.io/shiftworklabs/, and shiftworklabs.net is owned and will point here once DNS is switched.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/fly.css">
 <style>
@@ -87,7 +87,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <main class="wrap">
 <div class="hero"><p class="eyebrow">Web3 • Unstoppable Domains</p>
 <h1>WEB3 <span>DOMAINS</span></h1>
-<p class="lede">A personal Web3 identity — owned as NFTs, no yearly renewal — and the address this hub lives on. Shift Work Labs also lives on the Web — shiftworklabs.net will be the address for its Wix site once connected.</p></div>
+<p class="lede">A personal Web3 identity — owned as NFTs, no yearly renewal — and the address this hub lives on. Shift Work Labs also lives on the Web — this hub is live on GitHub Pages at ferleysurten.github.io/shiftworklabs/, and shiftworklabs.net is owned and will point here once DNS is switched.</p></div>
 <div class="fly-scroll tunnel" id="portal-fly-scroll">
 <div class="fly-sticky">
 <canvas id="portal-fly-canvas" aria-label="Scroll fly-through 3D scene"></canvas>
@@ -96,7 +96,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="fly-cap" id="portal-cap-0"><h3>The Portal</h3><p>Scroll — fly through seven glowing portal rings, towards the light at the end.</p><a href="#domains-list">See the domains ↓</a></div>
 <div class="fly-cap" id="portal-cap-1"><h3>ferleysurten.nft</h3><p>This hub lives here — the primary Web3 identity.</p><a href="#domains-list">Copy ferleysurten.nft ↓</a></div>
 <div class="fly-cap" id="portal-cap-2"><h3>ferleysurten.dao</h3><p>Held in reserve — the second name, for what's next.</p><a href="#domains-list">Copy ferleysurten.dao ↓</a></div>
-<div class="fly-cap" id="portal-cap-3"><h3>Shift Work Labs</h3><p>The Web2 company site — shiftworklabs.net will be its address once connected.</p><a href="#domains-list">See shiftworklabs.net ↓</a></div>
+<div class="fly-cap" id="portal-cap-3"><h3>Shift Work Labs</h3><p>The Web2 company site — live on GitHub Pages, shiftworklabs.net will point here once DNS is switched.</p><a href="#domains-list">See shiftworklabs.net ↓</a></div>
 <div class="fly-dots"><span class="fly-dot"></span><span class="fly-dot"></span><span class="fly-dot"></span><span class="fly-dot"></span></div>
 <div class="fly-bar" id="portal-fly-bar"></div>
 </div>
@@ -105,7 +105,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="domain"><code>ferleysurten.nft</code><span class="note">This hub lives here.</span><button class="copy" data-copy="ferleysurten.nft">Copy</button></div>
 <div class="domain"><code>ferleysurten.dao</code><span class="note">Held in reserve.</span><button class="copy" data-copy="ferleysurten.dao">Copy</button></div>
 <h3 style="margin:22px 0 4px;color:var(--cyan);font-size:1.05rem;">Shift Work Labs — Web2</h3>
-<div class="domain"><code>shiftworklabs.net</code><span class="note">The Shift Work Labs site — will be its address once the domain is connected to the new Wix site. Currently live on its Wix address: <a href="https://headless-alwdftvfxav-ferleys-1407.wix-site-host.com">headless-alwdftvfxav-ferleys-1407.wix-site-host.com</a>.</span><button class="copy" data-copy="shiftworklabs.net">Copy</button></div>
+<div class="domain"><code>shiftworklabs.net</code><span class="note">The Shift Work Labs site — live on GitHub Pages at <a href="https://ferleysurten.github.io/shiftworklabs/">ferleysurten.github.io/shiftworklabs/</a>. shiftworklabs.net is owned and will point here once DNS is switched. The Wix site is kept as backup.</span><button class="copy" data-copy="shiftworklabs.net">Copy</button></div>
 <div class="domain"><code>shiftworklabs.co.uk</code><span class="note">Also owned — connection / redirect plan to be confirmed.</span><button class="copy" data-copy="shiftworklabs.co.uk">Copy</button></div>
 <div class="domain"><code>shiftworklabs.com</code><span class="note">Also owned — connection / redirect plan to be confirmed.</span><button class="copy" data-copy="shiftworklabs.com">Copy</button></div>
 </section>
@@ -146,8 +146,8 @@ $$(".chip").forEach(function(ch){ch.addEventListener("click",function(){currentF
 $$(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===ch?"true":"false");});
 var el=$("#flavour-name");if(el)el.textContent=currentFlavour;});});
 var qty=3;
-function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*15.99).toFixed(2);
-var d=qty===1?7.5:qty===2?12:qty===3?20:25;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*15.99).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*15.99+d).toFixed(2)+" in total.";}
+function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*14.00).toFixed(2);
+var d=qty===1?7.5:qty===2?12:qty===3?19.5:24;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*14.00).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*14.00+d).toFixed(2)+" in total.";}
 var plus=$("#qty-plus"),minus=$("#qty-minus");
 if(plus)plus.addEventListener("click",function(){qty=Math.min(12,qty+1);renderCalc();});
 if(minus)minus.addEventListener("click",function(){qty=Math.max(1,qty-1);renderCalc();});

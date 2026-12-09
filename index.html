@@ -95,18 +95,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="fly-fallback" id="home-fly-fallback"><strong>3D fly-through unavailable</strong><p>Your browser could not start WebGL, so the 3D scene is shown as a still page instead. All the text, prices and links below still work.</p></div>
 <p class="fly-hint">Scroll to fly ↓</p>
 <div class="fly-cap" id="home-cap-0"><h3>Three projects, one hub</h3><p>Scroll — the camera flies through all three projects, one by one.</p><a href="fridge-cigs/">Start with Fridge Cigs →</a></div>
-<div class="fly-cap" id="home-cap-1"><h3>Fridge Cigs UK</h3><p>Rare Monster Energy cases — £15.99 a sealed 12-can case.</p><a href="fridge-cigs/">Open the Fridge Cigs page →</a></div>
+<div class="fly-cap" id="home-cap-1"><h3>Fridge Cigs UK</h3><p>Rare Monster Energy cases — £14.00 a sealed 12-can case (was £15.99 — promo ends 30 Dec).</p><a href="fridge-cigs/">Open the Fridge Cigs page →</a></div>
 <div class="fly-cap" id="home-cap-2"><h3>AI Automation</h3><p>Learning a high-value skill by building — learn, service, productise, teach.</p><a href="ai-automation/">Open the AI page →</a></div>
 <div class="fly-cap" id="home-cap-3"><h3>Web3 Domains</h3><p>ferleysurten.nft and ferleysurten.dao — a personal Web3 identity.</p><a href="domains/">Open the Domains page →</a></div>
 <div class="fly-dots"><span class="fly-dot"></span><span class="fly-dot"></span><span class="fly-dot"></span><span class="fly-dot"></span></div>
 <div class="fly-bar" id="home-fly-bar"></div>
 </div>
 </div>
-<div class="ticker"><span>FRIDGE CIGS UK — £15.99 PER CASE — ROYAL MAIL TRACKED 48: 1 CASE £7.50, 2 CASES £12.00, 3 CASES £20.00, 4+ CASES £25.00 — AI AUTOMATION — LEARN → SERVICE → PRODUCTISE → TEACH — FERLEYSURTEN.NFT — FERLEYSURTEN.DAO —&nbsp;</span></div>
-<div class="facts"><div><b>3</b> projects</div><div><b>5</b> flavours in rotation</div><div><b>£15.99</b> per sealed case</div><div><b>24h</b> dispatch</div><div><b>Royal Mail</b> Tracked 48 — £7.50 / £12.00 / £20.00 / £25.00</div></div>
+<div class="ticker"><span>FRIDGE CIGS UK — £14.00 PER CASE (WAS £15.99, ENDS 30 DEC) — ROYAL MAIL TRACKED 48: 1 CASE £7.50, 2 CASES £12.00, 3 CASES £19.50, 4+ CASES £24.00 — AI AUTOMATION — LEARN → SERVICE → PRODUCTISE → TEACH — FERLEYSURTEN.NFT — FERLEYSURTEN.DAO —&nbsp;</span></div>
+<div class="facts"><div><b>3</b> projects</div><div><b>5</b> flavours in rotation</div><div><b>£14.00</b> per sealed case</div><div><b>24h</b> dispatch</div><div><b>Royal Mail</b> Tracked 48 — £7.50 / £12.00 / £19.50 / £24.00</div></div>
 <section><h2>The projects<span class="dot">.</span></h2><p class="sub">Each project has its own page — and its own 3D object in the universe above.</p>
 <div class="grid">
-<article class="card"><div class="mini"><canvas data-scene="can"></canvas></div><h3>Fridge Cigs UK</h3><p>Rare, limited-edition and international Monster Energy cases, held in UK inventory. Sealed 12-can cases only — £15.99 a case.</p><p><a href="fridge-cigs/">Open the Fridge Cigs page →</a></p></article>
+<article class="card"><div class="mini"><canvas data-scene="can"></canvas></div><h3>Fridge Cigs UK</h3><p>Rare, limited-edition and international Monster Energy cases, held in UK inventory. Sealed 12-can cases only — £14.00 a case (£1.17 a can, was £15.99 — promo ends 30 Dec).</p><p><a href="fridge-cigs/">Open the Fridge Cigs page →</a></p></article>
 <article class="card"><div class="mini"><canvas data-scene="core"></canvas></div><h3>AI Automation</h3><p>Learning a high-value skill by building with it. Service first, then productise, then teach — using the shop as the lab.</p><p><a href="ai-automation/">Open the AI page →</a></p></article>
 <article class="card"><div class="mini"><canvas data-scene="portal"></canvas></div><h3>Web3 Domains</h3><p>ferleysurten.nft and ferleysurten.dao — a personal Web3 identity, and the address this hub lives on.</p><p><a href="domains/">Open the Domains page →</a></p></article>
 </div></section>
@@ -140,8 +140,8 @@ $$(".chip").forEach(function(ch){ch.addEventListener("click",function(){currentF
 $$(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===ch?"true":"false");});
 var el=$("#flavour-name");if(el)el.textContent=currentFlavour;});});
 var qty=3;
-function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*15.99).toFixed(2);
-var d=qty===1?7.5:qty===2?12:qty===3?20:25;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*15.99).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*15.99+d).toFixed(2)+" in total.";}
+function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*14.00).toFixed(2);
+var d=qty===1?7.5:qty===2?12:qty===3?19.5:24;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*14.00).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*14.00+d).toFixed(2)+" in total.";}
 var plus=$("#qty-plus"),minus=$("#qty-minus");
 if(plus)plus.addEventListener("click",function(){qty=Math.min(12,qty+1);renderCalc();});
 if(minus)minus.addEventListener("click",function(){qty=Math.max(1,qty-1);renderCalc();});

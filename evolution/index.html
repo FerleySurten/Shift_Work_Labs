@@ -100,7 +100,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="tl"><span class="tag">6 Dec 2026 — v3</span><h3>The cyber universe overhaul</h3><p>A complete reimagining: near-black with neon cyan, magenta and violet, animated grid and glow, and one 3D object per project — can, neural core and portal ring. <a href="../v3/">Open v3 live →</a></p></div>
 <div class="tl"><span class="tag">6 Dec 2026 — v4 • You are here</span><h3>The multi-page split</h3><p>Separate files in one folder, with clean URLs — Home, Fridge Cigs, AI Automation, Domains, and this Evolution page. No single-file routing. <a href="../">Back to the current hub →</a></p>
 </div></section>
-<section><h2>Why keep the old versions<span class="dot">.</span></h2><p class="sub">Because the learning is the point. Each version shows what was tried, what worked, and what got replaced — and each one still uses the same confirmed facts: £15.99 a case, five flavours, 24-hour dispatch, Royal Mail Tracked 48 — £7.50 for 1 case, £12.00 for 2, £20.00 for 3, £25.00 for 4+ cases.</p></section>
+<section><h2>Why keep the old versions<span class="dot">.</span></h2><p class="sub">Because the learning is the point. Each version shows what was tried, what worked, and what got replaced — and the current facts are: £14.00 a case (was £15.99, promo ends 30 Dec), five flavours, 24-hour dispatch, Royal Mail Tracked 48 — £7.50 for 1 case, £12.00 for 2, £19.50 for 3, £24.00 for 4+ cases. The v1/v2/v3 archives below are historical snapshots and still show the old £15.99 price.</p></section>
 </main>
 <footer><div class="wrap"><span>© 2026 Ferley Surten — ferleysurten.nft</span><span><a href="../">Home</a> • <a href="../fridge-cigs/">Fridge Cigs</a> • <a href="../ai-automation/">AI</a> • <a href="../domains/">Domains</a></span></div></footer>
 <script>
@@ -130,8 +130,8 @@ $$(".chip").forEach(function(ch){ch.addEventListener("click",function(){currentF
 $$(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===ch?"true":"false");});
 var el=$("#flavour-name");if(el)el.textContent=currentFlavour;});});
 var qty=3;
-function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*15.99).toFixed(2);
-var d=qty===1?7.5:qty===2?12:qty===3?20:25;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*15.99).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*15.99+d).toFixed(2)+" in total.";}
+function renderCalc(){var q=$("#qty");if(q)q.textContent=qty;var t=$("#calc-total");if(t)t.textContent="£"+(qty*14.00).toFixed(2);
+var d=qty===1?7.5:qty===2?12:qty===3?19.5:24;var n=$("#calc-note");if(n)n.textContent="Royal Mail Tracked 48 — £"+d.toFixed(2)+" delivery. Cases £"+(qty*14.00).toFixed(2)+" + £"+d.toFixed(2)+" delivery = £"+(qty*14.00+d).toFixed(2)+" in total.";}
 var plus=$("#qty-plus"),minus=$("#qty-minus");
 if(plus)plus.addEventListener("click",function(){qty=Math.min(12,qty+1);renderCalc();});
 if(minus)minus.addEventListener("click",function(){qty=Math.max(1,qty-1);renderCalc();});
