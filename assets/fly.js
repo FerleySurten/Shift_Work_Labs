@@ -280,11 +280,14 @@
     }
     if (kind === "portal") { ring("#8b5cf6"); word("FS", 92, "#e8ecff"); }
     else if (kind === "nft") {
-      x.strokeStyle = "#22d3ee"; x.lineWidth = 10;
-      x.beginPath();
-      for (var i = 0; i < 6; i++) { var a = -Math.PI / 2 + i * Math.PI / 3; var px = 128 + Math.cos(a) * 100, py = 128 + Math.sin(a) * 100; if (i === 0) x.moveTo(px, py); else x.lineTo(px, py); }
-      x.closePath(); x.stroke();
-      word("N", 96, "#22d3ee");
+      // chain-link symbol: two interlocked links, cyan
+      ring("#22d3ee", 8);
+      x.strokeStyle = "#22d3ee"; x.lineWidth = 20; x.lineCap = "round";
+      x.save(); x.translate(102, 118); x.rotate(-Math.PI / 4); x.beginPath(); x.ellipse(0, 0, 52, 32, 0, 0, Math.PI * 2); x.stroke(); x.restore();
+      x.save(); x.translate(154, 138); x.rotate(-Math.PI / 4); x.beginPath(); x.ellipse(0, 0, 52, 32, 0, 0, Math.PI * 2); x.stroke(); x.restore();
+      x.fillStyle = "#05060f";
+      x.beginPath(); x.arc(128, 128, 16, 0, Math.PI * 2); x.fill();
+      word(".nft", 34, "#e8ecff", 208);
     }
     else if (kind === "dao") {
       x.strokeStyle = "#f472b6"; x.lineWidth = 10; x.fillStyle = "rgba(244,114,182,.15)";
