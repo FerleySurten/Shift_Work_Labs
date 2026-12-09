@@ -144,7 +144,7 @@
     this.camPts = opts.camPts; this.tgtPts = opts.tgtPts;
     this.build = opts.build; this.onProgress = opts.onProgress || function () {};
     this.progress = 0; this.target = 0; this.running = false; this.smooth = opts.smooth || 0.12;
-    this.camCurve = null; this.tgtCurve = null; this.captionOffset = opts.captionOffset || 0;
+    this.camCurve = null; this.tgtCurve = null; this.captionOffset = opts.captionOffset || 0; this.ringZ = opts.ringZ || null;
   }
   FlyThrough.prototype.start = function () {
     var self = this;
@@ -217,7 +217,14 @@
   FlyThrough.prototype.applyCaptions = function () {
     var n = this.caps.length;
     if (!n) return;
-    var idx = Math.min(n - 1, Math.floor(this.progress * n + this.captionOffset));
+    var idx;
+    if (this.ringZ && this.camera) {
+      var passed = 0;
+      for (var k = 0; k < this.ringZ.length; k++) { if (this.camera.position.z < this.ringZ[k]) passed++; }
+      idx = Math.min(n - 1, passed);
+    } else {
+      idx = Math.min(n - 1, Math.floor(this.progress * n + this.captionOffset));
+    }
     if (this.progress > 0.97) idx = n - 1;
     for (var i = 0; i < n; i++) {
       var on = i === idx;
@@ -331,7 +338,7 @@
       var colours = [VIO, CYAN, MAG, LIME, 0xf97316, CYAN, 0xfacc15];
       var rings = [], emblems = [];
       var fly = new FlyThrough({
-        scrollId: "portal-fly-scroll", canvasId: "portal-fly-canvas", fallbackId: "portal-fly-fallback", barId: "portal-fly-bar", smooth: 0.06, captionOffset: 0.5,
+        scrollId: "portal-fly-scroll", canvasId: "portal-fly-canvas", fallbackId: "portal-fly-fallback", barId: "portal-fly-bar", smooth: 0.06, captionOffset: 0.5, ringZ: [0, -13, -26, -39, -52, -65, -78],
         camPts: [[0, 0, 9], [0.4, 0.2, 0], [0, 0, -13], [-0.4, -0.2, -26], [0, 0, -39], [0, 0, -52], [0, 0, -65], [0, 0, -78]],
         tgtPts: [[0, 0, 0], [0, 0, -13], [0, 0, -26], [0, 0, -39], [0, 0, -52], [0, 0, -65], [0, 0, -74], [0, 0, -84]],
         build: function (scene) {
