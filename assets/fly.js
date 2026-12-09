@@ -342,7 +342,7 @@
             var em = PORTAL_EMBLEMS[i] || PORTAL_EMBLEMS[0];
             var tex = new THREE.CanvasTexture(emblemTexture(em.kind));
             tex.anisotropy = 4;
-            var disc = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9),
+            var disc = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4),
               new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
             disc.position.set(0, 0, -i * 9);
             disc.userData.label = em.label;
