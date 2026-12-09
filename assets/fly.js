@@ -103,8 +103,9 @@
     group.userData.wire = wire; group.userData.nodes = nodes;
     return group;
   }
-  function makePortalRing(radius, colour) {
+  function makePortalRing(radius, colour, showCubes) {
     var group = new THREE.Group();
+    if (showCubes === false) { /* emblem rings: no orbiting cubes */ }
     var ring = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.07, 16, 72),
       new THREE.MeshBasicMaterial({ color: colour, transparent: true, opacity: 0.9 }));
     group.add(ring);
@@ -112,10 +113,12 @@
       new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.6 }));
     group.add(ring2);
     var cubes = [];
-    for (var j = 0; j < 5; j++) {
-      var cube = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16),
-        new THREE.MeshBasicMaterial({ color: CYAN }));
-      group.add(cube); cubes.push(cube);
+    if (showCubes !== false) {
+      for (var j = 0; j < 5; j++) {
+        var cube = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16),
+          new THREE.MeshBasicMaterial({ color: CYAN }));
+        group.add(cube); cubes.push(cube);
+      }
     }
     group.userData.cubes = cubes;
     return group;
@@ -251,19 +254,99 @@
       window.__ferleyCan = can;
     });
   }
+
+  /* ---- Portal emblems (Domains fly-through) ---- */
+  var PORTAL_EMBLEMS = [
+    { kind: "portal", label: "The Portal — Ferley Surten", colour: "#8b5cf6" },
+    { kind: "nft", label: "ferleysurten.nft", colour: "#22d3ee" },
+    { kind: "dao", label: "ferleysurten.dao", colour: "#f472b6" },
+    { kind: "swl", label: "Shift Work Labs", colour: "#a3e635" },
+    { kind: "fc", label: "Fridge Cigs UK", colour: "#f97316" },
+    { kind: "ai", label: "AI Automation", colour: "#22d3ee" },
+    { kind: "aurum", label: "Aurum — CryoCanopy", colour: "#facc15" }
+  ];
+  function emblemTexture(kind) {
+    var c = document.createElement("canvas"); c.width = 256; c.height = 256;
+    var x = c.getContext("2d");
+    x.clearRect(0, 0, 256, 256);
+    x.textAlign = "center"; x.textBaseline = "middle";
+    function ring(colour, lw) {
+      x.strokeStyle = colour; x.lineWidth = lw || 10;
+      x.beginPath(); x.arc(128, 128, 104, 0, Math.PI * 2); x.stroke();
+    }
+    function word(txt, size, colour, y) {
+      x.fillStyle = colour || "#ffffff"; x.font = "bold " + size + "px Orbitron, sans-serif";
+      x.fillText(txt, 128, y || 128);
+    }
+    if (kind === "portal") { ring("#8b5cf6"); word("FS", 92, "#e8ecff"); }
+    else if (kind === "nft") {
+      x.strokeStyle = "#22d3ee"; x.lineWidth = 10;
+      x.beginPath();
+      for (var i = 0; i < 6; i++) { var a = -Math.PI / 2 + i * Math.PI / 3; var px = 128 + Math.cos(a) * 100, py = 128 + Math.sin(a) * 100; if (i === 0) x.moveTo(px, py); else x.lineTo(px, py); }
+      x.closePath(); x.stroke();
+      word("N", 96, "#22d3ee");
+    }
+    else if (kind === "dao") {
+      x.strokeStyle = "#f472b6"; x.lineWidth = 10; x.fillStyle = "rgba(244,114,182,.15)";
+      x.beginPath(); x.moveTo(128, 34); x.lineTo(212, 66); x.lineTo(212, 140); x.quadraticCurveTo(212, 200, 128, 228); x.quadraticCurveTo(44, 200, 44, 140); x.lineTo(44, 66); x.closePath(); x.fill(); x.stroke();
+      word("DAO", 52, "#ffffff", 132);
+    }
+    else if (kind === "swl") {
+      ring("#a3e635");
+      x.strokeStyle = "#a3e635"; x.lineWidth = 12; x.lineCap = "round";
+      x.beginPath(); x.arc(128, 128, 58, 0, Math.PI * 2); x.stroke();
+      x.beginPath(); x.moveTo(128, 84); x.lineTo(128, 172); x.moveTo(84, 128); x.lineTo(172, 128); x.stroke();
+      word("S", 44, "#04121a");
+    }
+    else if (kind === "fc") {
+      var g = x.createLinearGradient(30, 30, 226, 226);
+      g.addColorStop(0, "#f97316"); g.addColorStop(1, "#22d3ee");
+      x.strokeStyle = g; x.lineWidth = 12;
+      x.beginPath(); x.arc(128, 128, 104, 0, Math.PI * 2); x.stroke();
+      x.strokeStyle = "#22d3ee"; x.lineWidth = 26; x.lineCap = "round"; x.lineJoin = "round";
+      x.beginPath(); x.moveTo(96, 186); x.lineTo(96, 84); x.lineTo(158, 84); x.moveTo(96, 136); x.lineTo(146, 136); x.stroke();
+      x.strokeStyle = "#f97316";
+      x.beginPath(); x.arc(158, 152, 40, Math.PI * 0.35, Math.PI * 1.65); x.stroke();
+    }
+    else if (kind === "ai") {
+      ring("#22d3ee");
+      x.fillStyle = "#22d3ee";
+      [[128, 78], [88, 158], [168, 158]].forEach(function (pt) { x.beginPath(); x.arc(pt[0], pt[1], 16, 0, Math.PI * 2); x.fill(); });
+      x.strokeStyle = "#8b5cf6"; x.lineWidth = 8;
+      x.beginPath(); x.moveTo(128, 78); x.lineTo(88, 158); x.lineTo(168, 158); x.closePath(); x.stroke();
+      word("AI", 34, "#04121a", 138);
+    }
+    else { /* aurum */
+      ring("#facc15");
+      x.fillStyle = "#facc15";
+      x.beginPath(); x.ellipse(108, 82, 12, 34, -0.25, 0, Math.PI * 2); x.fill();
+      x.beginPath(); x.ellipse(148, 82, 12, 34, 0.25, 0, Math.PI * 2); x.fill();
+      x.beginPath(); x.arc(128, 148, 42, 0, Math.PI * 2); x.fill();
+      word("A", 40, "#04121a", 150);
+    }
+    return c;
+  }
   function initDomains() {
     whenThree(function () {
-      var colours = [VIO, CYAN, MAG, LIME, CYAN, VIO, LIME];
-      var rings = [];
+      var colours = [VIO, CYAN, MAG, LIME, 0xf97316, CYAN, 0xfacc15];
+      var rings = [], emblems = [];
       var fly = new FlyThrough({
         scrollId: "portal-fly-scroll", canvasId: "portal-fly-canvas", fallbackId: "portal-fly-fallback", barId: "portal-fly-bar",
         camPts: [[0, 0, 9], [0.4, 0.2, 0], [0, 0, -9], [-0.4, -0.2, -18], [0, 0, -27], [0, 0, -36], [0, 0, -46], [0, 0, -55]],
         tgtPts: [[0, 0, 0], [0, 0, -9], [0, 0, -18], [0, 0, -27], [0, 0, -36], [0, 0, -45], [0, 0, -52], [0, 0, -61]],
         build: function (scene) {
           for (var i = 0; i < 7; i++) {
-            var r = makePortalRing(2.2, colours[i]);
+            var r = makePortalRing(2.2, colours[i], false);
             r.position.set(0, 0, -i * 9);
             scene.add(r); rings.push(r);
+            var em = PORTAL_EMBLEMS[i] || PORTAL_EMBLEMS[0];
+            var tex = new THREE.CanvasTexture(emblemTexture(em.kind));
+            tex.anisotropy = 4;
+            var disc = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9),
+              new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+            disc.position.set(0, 0, -i * 9);
+            disc.userData.label = em.label;
+            scene.add(disc); emblems.push(disc);
           }
           var glow = new THREE.Mesh(new THREE.CircleGeometry(3.2, 48),
             new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.35 }));
@@ -271,6 +354,11 @@
           makeStars(scene, 120, 26, -22);
           return [function (t) {
             rings.forEach(function (r, i) { r.rotation.z = t * 0.0002 * (i + 1); });
+            emblems.forEach(function (d, i) {
+              if (fly.camera) d.lookAt(fly.camera.position);
+              var s = 1 + Math.sin(t * 0.001 + i) * 0.06;
+              d.scale.setScalar(s);
+            });
             glow.material.opacity = 0.28 + Math.sin(t * 0.001) * 0.1;
           }];
         }

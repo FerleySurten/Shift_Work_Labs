@@ -40,3 +40,7 @@
 @media(prefers-reduced-motion:reduce){
   .fly-cap.active{animation:none}
 }
+
+#portal-fly-scroll .fly-dots-emblems{gap:12px}
+#portal-fly-scroll .fly-dots-emblems .fly-dot{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;letter-spacing:.04em;color:#e8ecff;background:rgba(5,6,15,.8)}
+#portal-fly-scroll .fly-dots-emblems .fly-dot.active{background:var(--cyan);color:#04121a}
